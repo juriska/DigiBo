@@ -1,0 +1,270 @@
+// Import variables
+@import "../variables";
+
+// Documents Styles
+.free-form-orders {
+  // Full width container
+  width: 100%;
+  max-width: $boxedWidth;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: calc(100vh - 200px);
+  .table {
+    font-size: 0.875rem;
+
+    th {
+      background-color: #f8f9fa;
+      border-top: none;
+      font-weight: 600;
+      color: #495057;
+      padding: 0.75rem 0.5rem;
+      white-space: nowrap;
+    }
+
+    td {
+      vertical-align: middle;
+      border-color: #e9ecef;
+      padding: 0.75rem 0.5rem;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+    }
+
+    code {
+      background-color: #f8f9fa;
+      color: #e83e8c;
+      padding: 0.15rem 0.3rem;
+      border-radius: 0.25rem;
+      font-size: 0.8rem;
+    }
+
+    // Responsive table columns
+    .col-document-number {
+      min-width: 140px;
+      max-width: 160px;
+    }
+
+    .col-type {
+      min-width: 80px;
+      max-width: 100px;
+    }
+
+    .col-date {
+      min-width: 90px;
+      max-width: 110px;
+    }
+
+    .col-status {
+      min-width: 80px;
+      max-width: 100px;
+    }
+
+    .col-amount {
+      min-width: 90px;
+      max-width: 110px;
+    }
+
+    .col-description {
+      min-width: 150px;
+      max-width: 200px;
+    }
+
+    .col-created-by {
+      min-width: 120px;
+      max-width: 140px;
+    }
+
+    .col-actions {
+      min-width: 60px;
+      max-width: 80px;
+    }
+
+    // Optimize for large screens (1920px+)
+    @media (min-width: 1920px) {
+      .col-document-number {
+        width: 15%;
+      }
+
+      .col-type {
+        width: 10%;
+      }
+
+      .col-date {
+        width: 10%;
+      }
+
+      .col-status {
+        width: 10%;
+      }
+
+      .col-amount {
+        width: 12%;
+      }
+
+      .col-description {
+        width: 30%;
+      }
+
+      .col-created-by {
+        width: 13%;
+      }
+
+      .col-actions {
+        width: 5%;
+      }
+    }
+  }
+
+  .avatar-sm {
+    width: 32px;
+    height: 32px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .col-actions {
+    .mat-mdc-icon-button {
+      margin: 0;
+      min-width: 36px;
+      width: 36px;
+      height: 36px;
+      line-height: 36px;
+
+      .mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  // Filter panel styles
+  .mat-mdc-card {
+    margin-bottom: 1rem;
+    
+    // Filter panel specific styling (not the table card)
+    &:not(.flex-grow-1) {
+      max-width: $panelWidth;
+    }
+
+    &.flex-grow-1 {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 0;
+    }
+
+    .mat-mdc-card-header {
+      padding: 1rem 1rem 0.5rem 1rem;
+      flex-shrink: 0;
+
+      .mat-mdc-card-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #495057;
+        margin: 0;
+      }
+    }
+
+    .mat-mdc-card-content {
+      padding: 0.5rem 1rem 1rem 1rem;
+      flex: 1;
+      overflow: hidden;
+
+      &.p-0 {
+        padding: 0;
+      }
+    }
+  }
+
+  // Status badges
+  .bg-success {
+    background-color: #28a745 !important;
+  }
+
+  .bg-warning {
+    background-color: #ffc107 !important;
+    color: #212529 !important;
+  }
+
+  .bg-info {
+    background-color: #17a2b8 !important;
+  }
+
+  .bg-danger {
+    background-color: #dc3545 !important;
+  }
+
+  .bg-light {
+    background-color: #f8f9fa !important;
+    color: #495057 !important;
+  }
+
+  // Empty state
+  .text-center {
+    .text-muted {
+      color: #6c757d !important;
+    }
+  }
+
+  // Form field enhancements
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      border-radius: 8px;
+    }
+  }
+
+  // Button enhancements
+  .mat-mdc-raised-button,
+  .mat-mdc-stroked-button {
+    border-radius: 8px;
+    font-weight: 500;
+    text-transform: none;
+  }
+
+  // Table enhancements
+  .table-responsive {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+
+    .table {
+      width: 100%;
+      margin-bottom: 0;
+      flex: 1;
+    }
+
+    // Ensure table fits on screen
+    @media (min-width: 1920px) {
+      .table {
+        min-width: 100%;
+        table-layout: fixed;
+      }
+    }
+  }
+
+  // Paginator styling
+  .mat-mdc-paginator {
+    background-color: transparent;
+    border-top: 1px solid #e9ecef;
+  }
+
+  // Card hover effects
+  .mat-mdc-card {
+    transition: all 0.3s ease;
+
+    &:hover {
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+  }
+}

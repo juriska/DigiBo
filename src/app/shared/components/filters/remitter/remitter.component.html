@@ -1,0 +1,71 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Globus customer ID:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [value]="globusCustomerId()"
+                     (input)="onGlobusCustomerIdChange($event.target.value)"
+                     placeholder="Enter Globus customer ID"/>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Login name:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [value]="loginName()"
+                     (input)="onLoginNameChange($event.target.value)"
+                     placeholder="Enter login name"/>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Customer name:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [value]="customerName()"
+                     (input)="onCustomerNameChange($event.target.value)"
+                     placeholder="Enter customer name"/>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Officer:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-select [value]="officer()" (selectionChange)="onOfficerChange($event.value)">
+                <mat-option *ngFor="let officer of officers()" [value]="officer.value">
+                  {{ officer.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

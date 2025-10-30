@@ -1,0 +1,24 @@
+<div class="document-actions" [class.compact]="compact()">
+  <div class="actions-container">
+    <div class="d-flex flex-sm-row flex-col align-items-center justify-content-start gap-8 flex-wrap">
+
+      @for (action of visibleActions(); track action) {
+        <button mat-fab class="bg-primary text-white"
+                (click)="onActionClick(action)">
+          <i class="iconify" [attr.data-icon]="action.icon"></i>
+        </button>
+      }
+
+      <!--<button
+        *ngFor="let action of visibleActions()"
+        [class]="getButtonClass(action)"
+        [disabled]="action.disabled"
+        (click)="onActionClick(action)"
+        [matTooltip]="compact() && showLabels() ? action.label : null">
+
+        <i class="iconify me-2" [attr.data-icon]="action.icon"></i>
+        <span *ngIf="!compact() || showLabels()">{{ action.label }}</span>
+      </button>-->
+    </div>
+  </div>
+</div>

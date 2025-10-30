@@ -1,0 +1,153 @@
+<!-- Side Panel Overlay -->
+<div class="document-viewer-overlay" *ngIf="isOpen" (click)="onClose()">
+  <!-- Side Panel -->
+  <div class="document-viewer-panel" 
+       [style.width]="width"
+       (click)="$event.stopPropagation()">
+    
+    <!-- Panel Header -->
+    <div class="panel-header">
+      <div class="header-content">
+        <div class="document-info">
+          <h3 class="document-title">{{ documentTitle }}</h3>
+          <span class="document-id">ID: {{ documentId }}</span>
+        </div>
+        <div class="header-actions">
+          <button mat-icon-button 
+                  matTooltip="Refresh"
+                  (click)="onRefresh()"
+                  class="action-btn">
+            <i class="iconify" data-icon="solar:refresh-linear"></i>
+          </button>
+          <button mat-icon-button 
+                  matTooltip="Close"
+                  (click)="onClose()"
+                  class="action-btn close-btn">
+            <i class="iconify" data-icon="solar:close-circle-linear"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel Content -->
+    <div class="panel-content">
+      
+      <!-- Loading State -->
+      <div class="loading-state" *ngIf="isLoading">
+        <div class="loading-spinner">
+          <mat-spinner diameter="40"></mat-spinner>
+        </div>
+        <p class="loading-text">Loading document...</p>
+      </div>
+
+      <!-- Error State -->
+      <div class="error-state" *ngIf="hasError">
+        <div class="error-icon">
+          <i class="iconify" data-icon="solar:danger-circle-linear" style="font-size: 48px; color: #dc3545;"></i>
+        </div>
+        <h4>Failed to load document</h4>
+        <p>The document could not be loaded from the external system.</p>
+        <div class="error-actions">
+          <button mat-stroked-button (click)="onRefresh()">
+            <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
+            Try Again
+          </button>
+          <button mat-stroked-button (click)="onClose()">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <!-- Mock Document Data (for demonstration) -->
+      <div class="mock-document-data" *ngIf="!isLoading && !hasError && !iframeUrl">
+        <div class="document-details">
+          <div class="detail-section">
+            <h4>Document Information</h4>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Document ID:</label>
+                <span>{{ getMockDocumentData().id }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Type:</label>
+                <span>{{ getMockDocumentData().type }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Status:</label>
+                <span class="status-badge approved">{{ getMockDocumentData().status }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Created Date:</label>
+                <span>{{ getMockDocumentData().createdDate }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Amount:</label>
+                <span class="amount">{{ getMockDocumentData().amount }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Created By:</label>
+                <span>{{ getMockDocumentData().createdBy }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h4>Description</h4>
+            <p class="description">{{ getMockDocumentData().description }}</p>
+          </div>
+
+          <div class="detail-section">
+            <h4>Approval Information</h4>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <label>Approved By:</label>
+                <span>{{ getMockDocumentData().approvedBy }}</span>
+              </div>
+              <div class="detail-item">
+                <label>Last Modified:</label>
+                <span>{{ getMockDocumentData().lastModified }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mock-notice">
+          <div class="notice-content">
+            <i class="iconify me-2" data-icon="solar:info-circle-linear" style="color: #17a2b8;"></i>
+            <span>This is mock data. In production, this would be loaded from your document management system.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Iframe Content -->
+      <div class="iframe-container" *ngIf="!isLoading && !hasError && iframeUrl">
+        <iframe 
+          [src]="iframeUrl"
+          (load)="onIframeLoad()"
+          (error)="onIframeError()"
+          class="document-iframe"
+          frameborder="0"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <!-- Panel Footer -->
+    <div class="panel-footer" *ngIf="!isLoading && !hasError">
+      <div class="footer-actions">
+        <button mat-stroked-button>
+          <i class="iconify me-2" data-icon="solar:download-linear"></i>
+          Download
+        </button>
+        <button mat-stroked-button>
+          <i class="iconify me-2" data-icon="solar:printer-linear"></i>
+          Print
+        </button>
+        <button mat-raised-button color="primary">
+          <i class="iconify me-2" data-icon="solar:pen-linear"></i>
+          Edit
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

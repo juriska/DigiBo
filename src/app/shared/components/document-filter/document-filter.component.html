@@ -1,0 +1,29 @@
+<div class="document-filter" [class.compact]="compact()">
+  <div class="row g-2">
+    <!-- Document Number -->
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label *ngIf="showLabels()">Document Number</mat-label>
+        <input
+          matInput
+          [value]="documentNumber()"
+          (input)="onDocumentNumberChange($event.target.value)"
+          placeholder="Enter document number">
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+    </div>
+
+    <!-- Document Type -->
+    <div class="col-md-6">
+      <mat-form-field appearance="outline" class="w-100">
+        <mat-label *ngIf="showLabels()">Document Type</mat-label>
+        <mat-select [value]="documentType()" (selectionChange)="onDocumentTypeChange($event.value)">
+          <mat-option *ngFor="let type of documentTypes()" [value]="type.value">
+            {{ type.label }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+</div>

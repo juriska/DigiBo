@@ -1,0 +1,94 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >System Name:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [value]="systemName()"
+                     (input)="onSystemNameChange($event.target.value)"
+                     placeholder="Enter system name"/>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >System Version:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [value]="systemVersion()"
+                     (input)="onSystemVersionChange($event.target.value)"
+                     placeholder="Enter system version"/>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >System Status:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-select [value]="systemStatus()" (selectionChange)="onSystemStatusChange($event.value)">
+                <mat-option *ngFor="let status of systemStatuses()" [value]="status.value">
+                  {{ status.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Environment:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-select [value]="environment()" (selectionChange)="onEnvironmentChange($event.value)">
+                <mat-option *ngFor="let env of environments()" [value]="env.value">
+                  {{ env.label }}
+                </mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="row">
+          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
+            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+            >Last Updated:
+            </mat-label>
+          </div>
+          <div class="col-sm-9">
+            <mat-form-field appearance="outline" class="w-100">
+              <input matInput 
+                     [matDatepicker]="picker"
+                     [value]="lastUpdated()"
+                     (dateChange)="onLastUpdatedChange($event.value)"
+                     placeholder="Select date"/>
+              <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+              <mat-datepicker #picker></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

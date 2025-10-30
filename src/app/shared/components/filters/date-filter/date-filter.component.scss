@@ -1,0 +1,34 @@
+// Date Filter Component Styles
+.date-filter {
+  &.compact {
+    .row {
+      margin: 0;
+      
+      .col-md-6 {
+        padding: 0.25rem;
+      }
+    }
+    
+    .mat-mdc-form-field {
+      .mat-mdc-text-field-wrapper {
+        min-height: 40px;
+      }
+    }
+  }
+  
+  .clear-btn {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+    min-width: auto;
+    
+    .iconify {
+      font-size: 14px;
+    }
+  }
+  
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      border-radius: 8px;
+    }
+  }
+}

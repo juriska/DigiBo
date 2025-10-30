@@ -1,0 +1,457 @@
+<div class="free-form-orders">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <!-- Loading indicator in header -->
+    <div *ngIf="isLoading()" class="d-flex align-items-center text-muted">
+      <mat-spinner diameter="20" class="me-2"></mat-spinner>
+      <small>Loading orders...</small>
+    </div>
+  </div>
+
+  <mat-accordion>
+    <mat-expansion-panel
+      class="cardWithShadow"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="f-w-600 f-s-16"
+        >Delivery Address
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <div class="row">
+        <div class="col-lg-6 col-sm-6">
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Full Name
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="John Deo" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Address
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="150 Foot Ring Road" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >City
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="Jackson" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Address Type
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-radio-group aria-label="Select an option" class="m-t-8">
+                <mat-radio-button value="1" color="primary"
+                >Home (All day delivery)</mat-radio-button
+                >
+                <mat-radio-button value="2" color="primary"
+                >Office (Delivery between 10 AM - 5 PM)</mat-radio-button
+                >
+              </mat-radio-group>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 col-sm-6">
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Phone
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="123 4561 213" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Pincode
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="630012" />
+              </mat-form-field>
+            </div>
+          </div>
+          <div class="row">
+            <div
+              class="col-sm-4 d-flex align-items-center justify-content-end"
+            >
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Landmark
+              </mat-label>
+            </div>
+            <div class="col-sm-8">
+              <mat-form-field appearance="outline" class="w-100">
+                <input matInput placeholder="Nr. wall street" />
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+      <mat-action-row>
+        <button mat-flat-button (click)="nextStep()">Next</button>
+      </mat-action-row>
+    </mat-expansion-panel>
+    <mat-expansion-panel
+      class="cardWithShadow"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="f-w-600 f-s-16"
+        >Delivery Options
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-radio-group aria-label="Select an option" class="m-t-8">
+        <mat-radio-button value="1" color="primary"
+        >Standard 3-5 Days</mat-radio-button
+        >
+        <mat-radio-button value="2" color="primary">Express</mat-radio-button>
+        <mat-radio-button value="3" color="primary"
+        >Overnight</mat-radio-button
+        >
+      </mat-radio-group>
+      <mat-action-row>
+        <button
+          mat-flat-button
+          class="bg-error text-white"
+          (click)="prevStep()"
+        >
+          Previous
+        </button>
+        <button mat-flat-button (click)="nextStep()">Next</button>
+      </mat-action-row>
+    </mat-expansion-panel>
+    <mat-expansion-panel
+      class="cardWithShadow"
+    >
+      <mat-expansion-panel-header>
+        <mat-panel-title class="f-w-600 f-s-16"
+        >Payment Method
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+      <mat-radio-group aria-label="Select an option" class="m-t-8">
+        <mat-radio-button value="1" color="primary"
+        >Credit/Debit/ATM Card
+        </mat-radio-button>
+        <mat-radio-button value="2" color="primary"
+        >Cash on Delivery</mat-radio-button
+        >
+      </mat-radio-group>
+      <div class="row m-t-12">
+        <div class="col-sm-9">
+          <!-- input -->
+          <mat-label class="f-s-14 f-w-600 m-b-8 d-block"
+          >Card Number</mat-label
+          >
+          <mat-form-field appearance="outline" class="w-100" color="primary">
+            <input matInput type="text" placeholder="123 200 540 620" />
+          </mat-form-field>
+          <div class="row m-t-12">
+            <div class="col-sm-6">
+              <!-- input -->
+              <mat-label class="f-s-14 f-w-600 m-b-8 d-block">Name</mat-label>
+              <mat-form-field
+                appearance="outline"
+                class="w-100"
+              >
+                <input matInput type="text" placeholder="John Deo" />
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <!-- input -->
+              <mat-label class="f-s-14 f-w-600 m-b-8 d-block"
+              >Exp. Date</mat-label
+              >
+              <mat-form-field
+                appearance="outline"
+                class="w-100"
+              >
+                <input matInput type="text" placeholder="MM/YY" />
+              </mat-form-field>
+            </div>
+            <div class="col-sm-3">
+              <!-- input -->
+              <mat-label class="f-s-14 f-w-600 m-b-8 d-block"
+              >CCV Code</mat-label
+              >
+              <mat-form-field
+                appearance="outline"
+                class="w-100"
+              >
+                <input matInput type="text" placeholder="2501" />
+                <mat-icon matSuffix class="op-5">
+                  <i-tabler
+                    name="info-square-rounded"
+                    class="icon-20 d-flex"
+                  ></i-tabler>
+                </mat-icon>
+              </mat-form-field>
+            </div>
+          </div>
+        </div>
+      </div>
+      <mat-action-row>
+        <button
+          mat-flat-button
+          class="bg-error text-white"
+          (click)="prevStep()"
+        >
+          Previous
+        </button>
+        <button mat-flat-button (click)="nextStep()">End</button>
+      </mat-action-row>
+    </mat-expansion-panel>
+  </mat-accordion>
+
+  <app-remitter />
+
+  <!-- Filter Panels (Independent) -->
+  <div class="mb-3">
+    <!-- Date Filters Panel -->
+    <mat-expansion-panel
+      class="cardWithShadow mb-3"
+      [expanded]="isDatePanelOpen"
+      (opened)="onDatePanelOpened()"
+      (closed)="onDatePanelClosed()"
+      hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title class="f-w-600 f-s-16">
+          <i class="iconify me-2" data-icon="solar:calendar-linear"></i>
+          Date Filters
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <app-date-filter
+        [dateFromInput]="dateFrom"
+        [dateTillInput]="dateTill"
+        [showLabelsInput]="true"
+        [compactInput]="false"
+        (filterChange)="onDateFilterChange($event)">
+      </app-date-filter>
+    </mat-expansion-panel>
+
+    <!-- Document Filters Panel -->
+    <mat-expansion-panel
+      class="cardWithShadow mt-2"
+      [expanded]="isDocumentPanelOpen"
+      (opened)="onDocumentPanelOpened()"
+      (closed)="onDocumentPanelClosed()"
+      hideToggle>
+      <mat-expansion-panel-header>
+        <mat-panel-title class="f-w-600 f-s-16">
+          <i class="iconify me-2" data-icon="solar:document-text-linear"></i>
+          {{ 'Document Filters' | translate }}
+        </mat-panel-title>
+      </mat-expansion-panel-header>
+
+      <app-document-filter
+        [documentNumberInput]="documentNumber"
+        [documentTypeInput]="documentType"
+        [documentTypesInput]="documentTypes"
+        [showLabelsInput]="true"
+        [compactInput]="false"
+        (filterChange)="onDocumentFilterChange($event)">
+      </app-document-filter>
+    </mat-expansion-panel>
+  </div>
+
+  <!-- Document Actions -->
+  <app-document-actions
+    [actionsInput]="documentActions"
+    [compactInput]="false"
+    [showLabelsInput]="true"
+    (actionClick)="onActionClick($event)"
+    (searchClick)="onSearch()"
+    (clearClick)="onClearAllFilters()"
+    (exportClick)="onExportResults()">
+  </app-document-actions>
+
+  <!-- Documents Table -->
+  <mat-card class="flex-grow-1">
+    <mat-card-header>
+      <mat-card-title>Documents</mat-card-title>
+      <mat-card-subtitle>
+        <span *ngIf="!isLoading() && !hasError()">
+          Found {{ totalCount() }} document(s)
+        </span>
+        <span *ngIf="isLoading()" class="text-muted">
+          Loading documents...
+        </span>
+        <span *ngIf="hasError()" class="text-danger">
+          {{ errorMessage() }}
+        </span>
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content class="p-0">
+
+     <!-- &lt;!&ndash; Loading State &ndash;&gt;
+      <div *ngIf="isLoading()" class="text-center py-5">
+        <mat-spinner class="mb-3"></mat-spinner>
+        <h5 class="text-muted">Loading documents...</h5>
+        <p class="text-muted">Please wait while we fetch your data</p>
+      </div>
+
+      &lt;!&ndash; Error State &ndash;&gt;
+      <div *ngIf="hasError()" class="text-center py-5">
+        <i class="iconify text-danger mb-3" data-icon="solar:danger-triangle-linear" style="font-size: 48px;"></i>
+        <h5 class="text-danger">Error Loading Documents</h5>
+        <p class="text-muted mb-3">{{ errorMessage() }}</p>
+        <button mat-raised-button color="primary" (click)="retryLoading()">
+          <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
+          Try Again
+        </button>
+      </div>
+
+      &lt;!&ndash; Data Table &ndash;&gt;
+      <div *ngIf="!isLoading() && !hasError()" class="table-responsive">
+        <table class="table table-hover">
+          <thead>
+          <tr>
+            <th class="col-document-number">Document Number</th>
+            <th class="col-type">Type</th>
+            <th class="col-date">Date</th>
+            <th class="col-status">Status</th>
+            <th class="col-amount">Amount</th>
+            <th class="col-description">Description</th>
+            <th class="col-created-by">Created By</th>
+            <th class="col-actions">Actions</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let doc of orders()">
+            <td class="col-document-number">
+              <div class="d-flex align-items-center">
+                <i class="iconify me-1 text-primary" data-icon="solar:document-text-linear" style="font-size: 14px;"></i>
+                <code>{{ doc.documentNumber }}</code>
+              </div>
+            </td>
+            <td class="col-type">
+                <span class="badge bg-light text-dark">
+                  {{ getDocumentTypeText(doc.documentType) }}
+                </span>
+            </td>
+            <td class="col-date">{{ doc.date }}</td>
+            <td class="col-status">
+                <span class="badge" [class]="getStatusClass(doc.status)">
+                  {{ getStatusText(doc.status) }}
+                </span>
+            </td>
+            <td class="col-amount">
+                <span class="fw-bold" [class]="doc.amount ? 'text-success' : 'text-muted'">
+                  {{ formatAmount(doc.amount) }}
+                </span>
+            </td>
+            <td class="col-description">
+                <span class="text-truncate d-inline-block" style="max-width: 180px;" [title]="doc.description">
+                  {{ doc.description }}
+                </span>
+            </td>
+            <td class="col-created-by">
+              <div class="d-flex align-items-center">
+                <div class="avatar-sm bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-1" style="width: 24px; height: 24px; font-size: 12px;">
+                  {{ doc.createdBy.charAt(0) }}
+                </div>
+                <span class="text-truncate" style="max-width: 100px;" [title]="doc.createdBy">{{ doc.createdBy }}</span>
+              </div>
+            </td>
+            <td class="col-actions">
+              <button
+                mat-icon-button
+                matTooltip="View Document"
+                color="primary"
+                (click)="openDocumentViewer(doc)">
+                <i class="iconify" data-icon="solar:eye-linear"></i>
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+
+      &lt;!&ndash; Empty State &ndash;&gt;
+      <div *ngIf="!isLoading() && !hasError() && orders().length === 0" class="text-center py-5">
+        <i class="iconify text-muted mb-3" data-icon="solar:file-off-linear" style="font-size: 48px;"></i>
+        <h5 class="text-muted">No documents found</h5>
+        <p class="text-muted">Try adjusting your search criteria</p>
+        <button mat-raised-button color="primary">
+          <i class="iconify me-2" data-icon="solar:add-circle-linear"></i>
+          Create New Document
+        </button>
+      </div>
+
+      &lt;!&ndash; Pagination &ndash;&gt;
+      <div *ngIf="!isLoading() && !hasError() && orders().length > 0" class="d-flex justify-content-between align-items-center mt-3">
+        <div class="text-muted">
+          Showing {{ orders().length }} of {{ totalCount() }} documents
+        </div>
+        <mat-paginator
+          [length]="totalCount()"
+          [pageSize]="10"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (page)="onPageChange($event)"
+          showFirstLastButtons>
+        </mat-paginator>
+      </div>-->
+
+      <app-data-table
+        [columns]="tableColumns"
+        [data]="tableData"
+        [striped]="true"
+        [hover]="true"
+        [bordered]="false"
+        [small]="false"
+        [responsive]="true"
+        noDataMessage="No records found">
+      </app-data-table>
+
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Document Viewer Side Panel -->
+  <app-document-viewer
+    [documentId]="selectedDocumentId"
+    [documentTitle]="selectedDocumentTitle"
+    [isOpen]="isDocumentViewerOpen"
+    [baseUrl]="'https://example.com/document'"
+    [width]="'800px'"
+    (close)="closeDocumentViewer()"
+    (documentLoaded)="onDocumentLoaded($event)">
+  </app-document-viewer>
+</div>

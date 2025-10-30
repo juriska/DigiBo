@@ -1,0 +1,49 @@
+.document-actions {
+  .actions-container {
+    padding: 1rem 0;
+  }
+
+  // Responsive design
+  @media (max-width: 768px) {
+    .actions-container {
+      .d-flex {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      .action-button {
+        width: 100%;
+        min-width: auto;
+      }
+    }
+  }
+
+  // Button variants
+  .mat-mdc-raised-button {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .mat-mdc-stroked-button {
+    border-width: 1px;
+  }
+
+  .mat-mdc-flat-button {
+    background-color: transparent;
+  }
+
+  // Color variants
+  .mat-primary {
+    background-color: var(--bs-primary);
+    color: white;
+  }
+
+  .mat-accent {
+    background-color: var(--bs-accent);
+    color: white;
+  }
+
+  .mat-warn {
+    background-color: var(--bs-danger);
+    color: white;
+  }
+}

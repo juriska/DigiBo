@@ -1,0 +1,30 @@
+<div class="table-responsive">
+  <table class="table"
+         [class.table-striped]="striped"
+         [class.table-hover]="hover"
+         [class.table-bordered]="bordered"
+         [class.table-sm]="small">
+    <thead>
+      <tr>
+        @for(col of columns; track col) {
+          <th
+              [style.width]="col.width"
+              [class.sortable]="col.sortable"
+              (click)="col.sortable && sort(col)">
+            <div class="d-flex align-items-center">
+              <span class="me-1">{{ col.title }}</span>
+            </div>
+          </th>
+        }
+
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let row of data; let i = index" [attr.data-index]="i">
+        <td *ngFor="let col of columns">
+          {{ row[col.key] }}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

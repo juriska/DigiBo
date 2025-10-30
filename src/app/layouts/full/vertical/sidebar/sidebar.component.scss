@@ -1,0 +1,17 @@
+/*
+!* В mini режиме скрываем текст *!
+.sidebarNav-mini .digi-bo-text {
+  display: none !important;
+}
+
+!* Или альтернативно - уменьшаем размер логотипа в mini режиме *!
+.sidebarNav-mini .branding img {
+  max-width: 40px;
+  height: auto;
+}
+
+!* Убираем gap в mini режиме *!
+.sidebarNav-mini .d-flex.gap-2 {
+  gap: 0 !important;
+}
+*/

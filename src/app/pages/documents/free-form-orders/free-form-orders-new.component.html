@@ -1,0 +1,86 @@
+<div class="document-container">
+  <!-- Loading indicator -->
+  <div *ngIf="isLoading()" class="loading-overlay">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Error message -->
+  <div *ngIf="hasError()" class="error-message">
+    {{ errorMessage() }}
+  </div>
+
+  <!-- Toolbar -->
+  <div class="toolbar" *ngIf="toolbarConfig">
+    <div class="toolbar-actions">
+      <app-document-actions
+        [actions]="toolbarConfig.actions"
+        (actionClick)="onToolbarAction($event)"
+      ></app-document-actions>
+    </div>
+  </div>
+
+  <!-- Filter Panels -->
+  <div class="filter-panels" *ngIf="filters?.length">
+    <mat-accordion>
+      <mat-expansion-panel *ngFor="let filter of filters" [expanded]="filter.panelOpen">
+        <mat-expansion-panel-header>
+          <mat-panel-title>
+            {{ filter.label | translate }}
+          </mat-panel-title>
+        </mat-expansion-panel-header>
+
+        <!-- Dynamic filter components will be rendered here -->
+        <ng-container [ngSwitch]="filter.type">
+          <!-- Date Filter -->
+          <app-date-filter *ngSwitchCase="'date'"
+                           [dateFrom]="filterValues[filter.key]?.from"
+                           [dateTill]="filterValues[filter.key]?.to"
+                           (dateRangeChange)="onDateFilterChange($event, filter.key)">
+          </app-date-filter>
+
+          <!-- Text/Number Input -->
+          <mat-form-field *ngSwitchCase="filter.type === 'text' || filter.type === 'number' ? filter.type : 'other'" appearance="outline" class="w-100">
+            <mat-label>{{ filter.label | translate }}</mat-label>
+            <input matInput
+                   [type]="filter.type"
+                   [placeholder]="filter.placeholder || ''"
+                   [(ngModel)]="filterValues[filter.key]"
+                   (ngModelChange)="onFilterChange(filter.key, $event)">
+          </mat-form-field>
+
+          <!-- Select/Dropdown -->
+          <mat-form-field *ngSwitchCase="'select'" appearance="outline" class="w-100">
+            <mat-label>{{ filter.label | translate }}</mat-label>
+            <mat-select
+              [(ngModel)]="filterValues[filter.key]"
+              (selectionChange)="onFilterChange(filter.key, $event.value)">
+              <mat-option *ngFor="let option of filter.options" [value]="option.value">
+                {{ option.label | translate }}
+              </mat-option>
+            </mat-select>
+          </mat-form-field>
+
+          <!-- Custom Filter Component -->
+          <ng-container *ngSwitchCase="'custom'">
+            <ng-container *ngIf="filter.component" [ngComponentOutlet]="filter.component"></ng-container>
+          </ng-container>
+        </ng-container>
+      </mat-expansion-panel>
+    </mat-accordion>
+  </div>
+
+  <!-- Data Table -->
+  <div class="data-table-container">
+    <app-data-table
+      [data]="data()"
+      [columns]="tableColumns"
+      [totalCount]="totalCount()"
+      [pageIndex]="currentPage() - 1"
+      [pageSize]="pageSize()"
+      [loading]="isLoading()"
+      (pageChange)="onPageChange($event)"
+      (sortChange)="onSortChange($event)"
+      (rowClick)="onRowClick($event)">
+    </app-data-table>
+  </div>
+</div>

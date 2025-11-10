@@ -1,5 +1,4 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
-import { NgClass, NgForOf } from "@angular/common";
 
 export interface TableColumn {
   key: string;
@@ -22,10 +21,7 @@ export interface TableColumn {
 @Component({
   selector: 'app-data-table',
   templateUrl: './data-table.component.html',
-  imports: [
-    NgClass,
-    NgForOf
-  ],
+  standalone: true,
   styleUrls: ['./data-table.component.scss']
 })
 export class DataTableComponent implements OnInit {

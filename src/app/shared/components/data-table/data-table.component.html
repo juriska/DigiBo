@@ -20,11 +20,15 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let row of data; let i = index" [attr.data-index]="i">
-        <td *ngFor="let col of columns">
-          {{ row[col.key] }}
-        </td>
-      </tr>
+      @for (row of data; track $index; let i = $index) {
+        <tr [attr.data-index]="i">
+          @for (col of columns; track col.key) {
+            <td>
+              {{ row[col.key] }}
+            </td>
+          }
+        </tr>
+      }
     </tbody>
   </table>
 </div>

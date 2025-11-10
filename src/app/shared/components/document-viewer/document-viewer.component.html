@@ -1,5 +1,6 @@
 <!-- Side Panel Overlay -->
-<div class="document-viewer-overlay" *ngIf="isOpen" (click)="onClose()">
+@if (isOpen) {
+  <div class="document-viewer-overlay" (click)="onClose()">
   <!-- Side Panel -->
   <div class="document-viewer-panel" 
        [style.width]="width"
@@ -33,33 +34,38 @@
     <div class="panel-content">
       
       <!-- Loading State -->
-      <div class="loading-state" *ngIf="isLoading">
-        <div class="loading-spinner">
-          <mat-spinner diameter="40"></mat-spinner>
+      @if (isLoading) {
+        <div class="loading-state">
+          <div class="loading-spinner">
+            <mat-spinner diameter="40"></mat-spinner>
+          </div>
+          <p class="loading-text">Loading document...</p>
         </div>
-        <p class="loading-text">Loading document...</p>
-      </div>
+      }
 
       <!-- Error State -->
-      <div class="error-state" *ngIf="hasError">
-        <div class="error-icon">
-          <i class="iconify" data-icon="solar:danger-circle-linear" style="font-size: 48px; color: #dc3545;"></i>
+      @if (hasError) {
+        <div class="error-state">
+          <div class="error-icon">
+            <i class="iconify" data-icon="solar:danger-circle-linear" style="font-size: 48px; color: #dc3545;"></i>
+          </div>
+          <h4>Failed to load document</h4>
+          <p>The document could not be loaded from the external system.</p>
+          <div class="error-actions">
+            <button mat-stroked-button (click)="onRefresh()">
+              <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
+              Try Again
+            </button>
+            <button mat-stroked-button (click)="onClose()">
+              Close
+            </button>
+          </div>
         </div>
-        <h4>Failed to load document</h4>
-        <p>The document could not be loaded from the external system.</p>
-        <div class="error-actions">
-          <button mat-stroked-button (click)="onRefresh()">
-            <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
-            Try Again
-          </button>
-          <button mat-stroked-button (click)="onClose()">
-            Close
-          </button>
-        </div>
-      </div>
+      }
 
       <!-- Mock Document Data (for demonstration) -->
-      <div class="mock-document-data" *ngIf="!isLoading && !hasError && !iframeUrl">
+      @if (!isLoading && !hasError && !iframeUrl) {
+        <div class="mock-document-data">
         <div class="document-details">
           <div class="detail-section">
             <h4>Document Information</h4>
@@ -117,10 +123,12 @@
             <span>This is mock data. In production, this would be loaded from your document management system.</span>
           </div>
         </div>
-      </div>
+        </div>
+      }
 
       <!-- Iframe Content -->
-      <div class="iframe-container" *ngIf="!isLoading && !hasError && iframeUrl">
+      @if (!isLoading && !hasError && iframeUrl) {
+        <div class="iframe-container">
         <iframe 
           [src]="iframeUrl"
           (load)="onIframeLoad()"
@@ -129,12 +137,14 @@
           frameborder="0"
           allowfullscreen>
         </iframe>
-      </div>
+        </div>
+      }
     </div>
 
     <!-- Panel Footer -->
-    <div class="panel-footer" *ngIf="!isLoading && !hasError">
-      <div class="footer-actions">
+    @if (!isLoading && !hasError) {
+      <div class="panel-footer">
+        <div class="footer-actions">
         <button mat-stroked-button>
           <i class="iconify me-2" data-icon="solar:download-linear"></i>
           Download
@@ -147,7 +157,9 @@
           <i class="iconify me-2" data-icon="solar:pen-linear"></i>
           Edit
         </button>
+        </div>
       </div>
+    }
     </div>
   </div>
-</div>
+}

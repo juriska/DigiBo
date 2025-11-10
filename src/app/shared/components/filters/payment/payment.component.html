@@ -3,11 +3,13 @@
     <div class="row">
       <div class="col-lg-6">
         <div class="row">
-          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
-            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
-            >Payment ID:
-            </mat-label>
-          </div>
+          @if (showLabels()) {
+            <div class="col-sm-3 d-flex align-items-center">
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Payment ID:
+              </mat-label>
+            </div>
+          }
           <div class="col-sm-9">
             <mat-form-field appearance="outline" class="w-100">
               <input matInput 
@@ -18,17 +20,21 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
-            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
-            >Payment Status:
-            </mat-label>
-          </div>
+          @if (showLabels()) {
+            <div class="col-sm-3 d-flex align-items-center">
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Payment Status:
+              </mat-label>
+            </div>
+          }
           <div class="col-sm-9">
             <mat-form-field appearance="outline" class="w-100">
               <mat-select [value]="paymentStatus()" (selectionChange)="onPaymentStatusChange($event.value)">
-                <mat-option *ngFor="let status of paymentStatuses()" [value]="status.value">
-                  {{ status.label }}
-                </mat-option>
+                @for (status of paymentStatuses(); track status.value) {
+                  <mat-option [value]="status.value">
+                    {{ status.label }}
+                  </mat-option>
+                }
               </mat-select>
             </mat-form-field>
           </div>
@@ -36,11 +42,13 @@
       </div>
       <div class="col-lg-6">
         <div class="row">
-          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
-            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
-            >Amount From:
-            </mat-label>
-          </div>
+          @if (showLabels()) {
+            <div class="col-sm-3 d-flex align-items-center">
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Amount From:
+              </mat-label>
+            </div>
+          }
           <div class="col-sm-9">
             <mat-form-field appearance="outline" class="w-100">
               <input matInput 
@@ -52,11 +60,13 @@
           </div>
         </div>
         <div class="row">
-          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
-            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
-            >Amount To:
-            </mat-label>
-          </div>
+          @if (showLabels()) {
+            <div class="col-sm-3 d-flex align-items-center">
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Amount To:
+              </mat-label>
+            </div>
+          }
           <div class="col-sm-9">
             <mat-form-field appearance="outline" class="w-100">
               <input matInput 
@@ -72,17 +82,21 @@
     <div class="row">
       <div class="col-lg-6">
         <div class="row">
-          <div class="col-sm-3 d-flex align-items-center" *ngIf="showLabels()">
-            <mat-label class="f-s-14 f-w-600 d-block m-b-24"
-            >Payment Method:
-            </mat-label>
-          </div>
+          @if (showLabels()) {
+            <div class="col-sm-3 d-flex align-items-center">
+              <mat-label class="f-s-14 f-w-600 d-block m-b-24"
+              >Payment Method:
+              </mat-label>
+            </div>
+          }
           <div class="col-sm-9">
             <mat-form-field appearance="outline" class="w-100">
               <mat-select [value]="paymentMethod()" (selectionChange)="onPaymentMethodChange($event.value)">
-                <mat-option *ngFor="let method of paymentMethods()" [value]="method.value">
-                  {{ method.label }}
-                </mat-option>
+                @for (method of paymentMethods(); track method.value) {
+                  <mat-option [value]="method.value">
+                    {{ method.label }}
+                  </mat-option>
+                }
               </mat-select>
             </mat-form-field>
           </div>

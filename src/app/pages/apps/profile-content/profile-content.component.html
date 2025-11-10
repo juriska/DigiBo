@@ -99,20 +99,28 @@
     </mat-card>
 
     <div class="tabContent">
-      <ng-container [ngSwitch]="selectedTab">
-        <div *ngSwitchCase="0">
-          <app-profile></app-profile>
-        </div>
-        <div *ngSwitchCase="1">
-          <app-followers></app-followers>
-        </div>
-        <div *ngSwitchCase="2">
-          <app-friends></app-friends>
-        </div>
-        <div *ngSwitchCase="3">
-          <app-gallery></app-gallery>
-        </div>
-      </ng-container>
+      @switch (selectedTab) {
+        @case (0) {
+          <div>
+            <app-profile></app-profile>
+          </div>
+        }
+        @case (1) {
+          <div>
+            <app-followers></app-followers>
+          </div>
+        }
+        @case (2) {
+          <div>
+            <app-friends></app-friends>
+          </div>
+        }
+        @case (3) {
+          <div>
+            <app-gallery></app-gallery>
+          </div>
+        }
+      }
     </div>
   </div>
 </div>

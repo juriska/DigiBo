@@ -3,7 +3,9 @@
     <!-- Document Number -->
     <div class="col-md-6">
       <mat-form-field appearance="outline" class="w-100">
-        <mat-label *ngIf="showLabels()">Document Number</mat-label>
+        @if (showLabels()) {
+          <mat-label>Document Number</mat-label>
+        }
         <input
           matInput
           [value]="documentNumber()"
@@ -16,11 +18,15 @@
     <!-- Document Type -->
     <div class="col-md-6">
       <mat-form-field appearance="outline" class="w-100">
-        <mat-label *ngIf="showLabels()">Document Type</mat-label>
+        @if (showLabels()) {
+          <mat-label>Document Type</mat-label>
+        }
         <mat-select [value]="documentType()" (selectionChange)="onDocumentTypeChange($event.value)">
-          <mat-option *ngFor="let type of documentTypes()" [value]="type.value">
-            {{ type.label }}
-          </mat-option>
+          @for (type of documentTypes(); track type.value) {
+            <mat-option [value]="type.value">
+              {{ type.label }}
+            </mat-option>
+          }
         </mat-select>
       </mat-form-field>
     </div>

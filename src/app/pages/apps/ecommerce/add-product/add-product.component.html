@@ -108,21 +108,24 @@
             }
           </mat-radio-group>
 
-          <ng-container [ngSwitch]="selectedOption">
-            <div *ngSwitchCase="'Percentage %'" output>
-              <div class="f-s-14 f-w-500 mt-4">
-                Set Discount Percentage<span class="text-error">*</span>
-              </div>
-              <mat-slider class="m-b-10">
-                <input formControlName="set_discount_percentage" matSliderThumb min="0" max="100" step="1" value="30" />
-              </mat-slider>
+          @switch (selectedOption) {
+            @case ('Percentage %') {
               <div>
-                <mat-hint class="f-s-12">Set a percentage discount to be applied on this
-                  product.</mat-hint>
+                <div class="f-s-14 f-w-500 mt-4">
+                  Set Discount Percentage<span class="text-error">*</span>
+                </div>
+                <mat-slider class="m-b-10">
+                  <input formControlName="set_discount_percentage" matSliderThumb min="0" max="100" step="1" value="30" />
+                </mat-slider>
+                <div>
+                  <mat-hint class="f-s-12">Set a percentage discount to be applied on this
+                    product.</mat-hint>
+                </div>
               </div>
-            </div>
+            }
 
-            <div *ngSwitchCase="'Fixed Price'" class="w-100">
+            @case ('Fixed Price') {
+              <div class="w-100">
               <div>
                 <div class="f-s-14 f-w-500 m-b-5">
                   Fixed Discounted Price <span class="text-error">*</span>
@@ -135,8 +138,9 @@
                   </mat-hint>
                 </mat-form-field>
               </div>
-            </div>
-          </ng-container>
+              </div>
+            }
+          }
           <div class="row">
             <div class="col-lg-6">
               <div class="f-s-14 f-w-600 m-b-8 d-block">

@@ -2,10 +2,12 @@
   <!-- Header -->
   <div class="d-flex justify-content-between align-items-center mb-3">
     <!-- Loading indicator in header -->
-    <div *ngIf="isLoading()" class="d-flex align-items-center text-muted">
-      <mat-spinner diameter="20" class="me-2"></mat-spinner>
-      <small>Loading orders...</small>
-    </div>
+    @if (isLoading()) {
+      <div class="d-flex align-items-center text-muted">
+        <mat-spinner diameter="20" class="me-2"></mat-spinner>
+        <small>Loading orders...</small>
+      </div>
+    }
   </div>
 
   <mat-accordion>
@@ -308,39 +310,50 @@
     <mat-card-header>
       <mat-card-title>Documents</mat-card-title>
       <mat-card-subtitle>
-        <span *ngIf="!isLoading() && !hasError()">
-          Found {{ totalCount() }} document(s)
-        </span>
-        <span *ngIf="isLoading()" class="text-muted">
-          Loading documents...
-        </span>
-        <span *ngIf="hasError()" class="text-danger">
-          {{ errorMessage() }}
-        </span>
+        @if (!isLoading() && !hasError()) {
+          <span>
+            Found {{ totalCount() }} document(s)
+          </span>
+        }
+        @if (isLoading()) {
+          <span class="text-muted">
+            Loading documents...
+          </span>
+        }
+        @if (hasError()) {
+          <span class="text-danger">
+            {{ errorMessage() }}
+          </span>
+        }
       </mat-card-subtitle>
     </mat-card-header>
     <mat-card-content class="p-0">
 
      <!-- &lt;!&ndash; Loading State &ndash;&gt;
-      <div *ngIf="isLoading()" class="text-center py-5">
-        <mat-spinner class="mb-3"></mat-spinner>
-        <h5 class="text-muted">Loading documents...</h5>
-        <p class="text-muted">Please wait while we fetch your data</p>
-      </div>
+      @if (isLoading()) {
+        <div class="text-center py-5">
+          <mat-spinner class="mb-3"></mat-spinner>
+          <h5 class="text-muted">Loading documents...</h5>
+          <p class="text-muted">Please wait while we fetch your data</p>
+        </div>
+      }
 
       &lt;!&ndash; Error State &ndash;&gt;
-      <div *ngIf="hasError()" class="text-center py-5">
-        <i class="iconify text-danger mb-3" data-icon="solar:danger-triangle-linear" style="font-size: 48px;"></i>
-        <h5 class="text-danger">Error Loading Documents</h5>
-        <p class="text-muted mb-3">{{ errorMessage() }}</p>
-        <button mat-raised-button color="primary" (click)="retryLoading()">
-          <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
-          Try Again
-        </button>
-      </div>
+      @if (hasError()) {
+        <div class="text-center py-5">
+          <i class="iconify text-danger mb-3" data-icon="solar:danger-triangle-linear" style="font-size: 48px;"></i>
+          <h5 class="text-danger">Error Loading Documents</h5>
+          <p class="text-muted mb-3">{{ errorMessage() }}</p>
+          <button mat-raised-button color="primary" (click)="retryLoading()">
+            <i class="iconify me-2" data-icon="solar:refresh-linear"></i>
+            Try Again
+          </button>
+        </div>
+      }
 
       &lt;!&ndash; Data Table &ndash;&gt;
-      <div *ngIf="!isLoading() && !hasError()" class="table-responsive">
+      @if (!isLoading() && !hasError()) {
+        <div class="table-responsive">
         <table class="table table-hover">
           <thead>
           <tr>
@@ -355,7 +368,8 @@
           </tr>
           </thead>
           <tbody>
-          <tr *ngFor="let doc of orders()">
+          @for (doc of orders(); track doc.documentNumber) {
+            <tr>
             <td class="col-document-number">
               <div class="d-flex align-items-center">
                 <i class="iconify me-1 text-primary" data-icon="solar:document-text-linear" style="font-size: 14px;"></i>
@@ -400,13 +414,16 @@
                 <i class="iconify" data-icon="solar:eye-linear"></i>
               </button>
             </td>
-          </tr>
+            </tr>
+          }
           </tbody>
         </table>
-      </div>
+        </div>
+      }
 
       &lt;!&ndash; Empty State &ndash;&gt;
-      <div *ngIf="!isLoading() && !hasError() && orders().length === 0" class="text-center py-5">
+      @if (!isLoading() && !hasError() && orders().length === 0) {
+        <div class="text-center py-5">
         <i class="iconify text-muted mb-3" data-icon="solar:file-off-linear" style="font-size: 48px;"></i>
         <h5 class="text-muted">No documents found</h5>
         <p class="text-muted">Try adjusting your search criteria</p>
@@ -414,10 +431,12 @@
           <i class="iconify me-2" data-icon="solar:add-circle-linear"></i>
           Create New Document
         </button>
-      </div>
+        </div>
+      }
 
       &lt;!&ndash; Pagination &ndash;&gt;
-      <div *ngIf="!isLoading() && !hasError() && orders().length > 0" class="d-flex justify-content-between align-items-center mt-3">
+      @if (!isLoading() && !hasError() && orders().length > 0) {
+        <div class="d-flex justify-content-between align-items-center mt-3">
         <div class="text-muted">
           Showing {{ orders().length }} of {{ totalCount() }} documents
         </div>
@@ -428,7 +447,8 @@
           (page)="onPageChange($event)"
           showFirstLastButtons>
         </mat-paginator>
-      </div>-->
+        </div>
+      }-->
 
       <app-data-table
         [columns]="tableColumns"

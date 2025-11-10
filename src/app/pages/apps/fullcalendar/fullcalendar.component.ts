@@ -5,7 +5,7 @@ import {
   signal,
   DOCUMENT
 } from '@angular/core';
-import { CommonModule, NgSwitch } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import {
   MatDialog,
   MatDialogRef,
@@ -95,7 +95,6 @@ export class CalendarDialogComponent {
         MaterialModule,
         FormsModule,
         ReactiveFormsModule,
-        NgSwitch,
         CalendarModule,
         CommonModule,
         MatDatepickerModule,

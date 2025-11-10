@@ -1,10 +1,12 @@
 import { Injectable, signal, computed } from '@angular/core';
 import { DateFilterData } from '../components/filters/date-filter/date-filter.component';
 import { DocumentFilterData } from '../components/document-filter/document-filter.component';
+import {RemitterFilterData} from "../components/filters/remitter/remitter.component";
 
 export interface FilterState {
   dateFilter?: DateFilterData;
   documentFilter?: DocumentFilterData;
+  remitterFilter?: RemitterFilterData;
   // Можно добавить другие типы фильтров в будущем
   // customFilter?: CustomFilterData;
   // statusFilter?: StatusFilterData;

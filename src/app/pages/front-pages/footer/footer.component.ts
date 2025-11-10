@@ -11,9 +11,7 @@ import { BrandingComponent } from 'src/app/layouts/full/vertical/sidebar/brandin
     MaterialModule,
     TablerIconsModule,
     CommonModule,
-    RouterLink,
-    RouterModule,
-    BrandingComponent
+    RouterModule
   ],
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.scss',

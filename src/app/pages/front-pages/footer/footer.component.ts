@@ -1,10 +1,9 @@
-import { MediaMatcher } from '@angular/cdk/layout';
 import { CommonModule } from '@angular/common';
-import { Component, DestroyRef, inject } from '@angular/core';
+import { Component } from '@angular/core';
 import { TablerIconsModule } from 'angular-tabler-icons';
 import { MaterialModule } from 'src/app/material.module';
-import { RouterLink, RouterModule } from '@angular/router';
-import { BrandingComponent } from 'src/app/layouts/full/vertical/sidebar/branding.component';
+import { RouterModule } from '@angular/router';
+
 @Component({
   selector: 'app-footer',
   imports: [

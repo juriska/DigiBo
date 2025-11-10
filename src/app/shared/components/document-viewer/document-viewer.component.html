@@ -2,10 +2,10 @@
 @if (isOpen) {
   <div class="document-viewer-overlay" (click)="onClose()">
   <!-- Side Panel -->
-  <div class="document-viewer-panel" 
+  <div class="document-viewer-panel"
        [style.width]="width"
        (click)="$event.stopPropagation()">
-    
+
     <!-- Panel Header -->
     <div class="panel-header">
       <div class="header-content">
@@ -14,13 +14,13 @@
           <span class="document-id">ID: {{ documentId }}</span>
         </div>
         <div class="header-actions">
-          <button mat-icon-button 
+          <button mat-icon-button
                   matTooltip="Refresh"
                   (click)="onRefresh()"
                   class="action-btn">
             <i class="iconify" data-icon="solar:refresh-linear"></i>
           </button>
-          <button mat-icon-button 
+          <button mat-icon-button
                   matTooltip="Close"
                   (click)="onClose()"
                   class="action-btn close-btn">
@@ -32,7 +32,7 @@
 
     <!-- Panel Content -->
     <div class="panel-content">
-      
+
       <!-- Loading State -->
       @if (isLoading) {
         <div class="loading-state">
@@ -129,12 +129,11 @@
       <!-- Iframe Content -->
       @if (!isLoading && !hasError && iframeUrl) {
         <div class="iframe-container">
-        <iframe 
+        <iframe
           [src]="iframeUrl"
           (load)="onIframeLoad()"
           (error)="onIframeError()"
           class="document-iframe"
-          frameborder="0"
           allowfullscreen>
         </iframe>
         </div>

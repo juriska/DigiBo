@@ -188,7 +188,7 @@ export class AppFullcalendarComponent {
   dayClicked({ date, events }: { date: Date; events: CalendarEvent[] }): void {
     if (isSameMonth(date, this.viewDate())) {
       if (
-        (isSameDay(this.viewDate(), date) && this.activeDayIsOpen() === true) ||
+        (isSameDay(this.viewDate(), date) && this.activeDayIsOpen()) ||
         events.length === 0
       ) {
         this.activeDayIsOpen.set(false);
@@ -237,7 +237,7 @@ export class AppFullcalendarComponent {
     this.dialogRef2.set(
       this.dialog.open(CalendarFormDialogComponent, {
         panelClass: 'calendar-form-dialog',
-        autoFocus: false, 
+        autoFocus: false,
         data: {
           action: 'add',
           date: new Date(),
@@ -250,7 +250,6 @@ export class AppFullcalendarComponent {
         if (!res) {
           return;
         }
-        const dialogAction = res.action;
         const responseEvent = res.event;
         responseEvent.actions = this.actions;
         this.events.set([...this.events(), responseEvent]);

@@ -54,10 +54,10 @@ type MailboxType = 'Inbox' | 'Sent' | 'Draft' | 'Spam' | 'Trash';
   ],
 })
 export class ListingDialogDataExampleDialogComponent implements OnInit{
-  form: FormGroup;
+  form!: FormGroup;
 
   html = '';
-  editor: Editor;
+  editor!: Editor;
   htmlContent1 = '';
   toolbar: Toolbar = [
     ['bold', 'italic'],

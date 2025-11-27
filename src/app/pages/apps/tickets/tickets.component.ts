@@ -26,8 +26,8 @@ import { MatSnackBar } from '@angular/material/snack-bar';
   imports: [MaterialModule, CommonModule, TablerIconsModule],
 })
 export class AppTicketlistComponent implements OnInit, AfterViewInit {
-  @ViewChild(MatTable, { static: true }) table: MatTable<any>;
-  @ViewChild(MatPaginator, { static: true }) paginator: MatPaginator;
+  @ViewChild(MatTable, { static: true }) table!: MatTable<any>;
+  @ViewChild(MatPaginator, { static: true }) paginator!: MatPaginator;
 
   searchText: string = '';
   totalCount = 0;

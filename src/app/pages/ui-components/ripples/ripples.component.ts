@@ -35,8 +35,8 @@ export class AppRipplesComponent implements OnInit {
   disabled = false;
   unbounded = false;
 
-  radius: number;
-  color: string;
+  radius: number = 0;
+  color: string = "";
 
   constructor() {}
 

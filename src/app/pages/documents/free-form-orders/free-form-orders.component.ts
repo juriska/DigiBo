@@ -95,19 +95,58 @@ export class FreeFormOrdersComponent implements OnInit {
     }
   ];
 
+  // FFO Table columns matching API response
   tableColumns: TableColumn[] = [
-    { key: 'id', title: 'ID', width: '80px', sortable: true },
-    { key: 'name', title: 'Name', sortable: true },
-    { key: 'email', title: 'Email', sortable: true },
-    { key: 'role', title: 'Role', width: '120px' }
+    {
+      key: 'documentNumber',
+      title: 'Document Number',
+      width: '150px',
+      sortable: true,
+      type: 'text'
+    },
+    {
+      key: 'documentType',
+      title: 'Type',
+      width: '120px',
+      sortable: true,
+      type: 'text',
+      formatter: (value: string) => this.getDocumentTypeText(value)
+    },
+    {
+      key: 'date',
+      title: 'Date',
+      width: '130px',
+      sortable: true,
+      type: 'date',
+      formatter: (value: string) => this.formatDate(value)
+    },
+    {
+      key: 'status',
+      title: 'Status',
+      width: '110px',
+      sortable: true,
+      type: 'text',
+      formatter: (value: string) => this.getStatusBadge(value)
+    },
+    {
+      key: 'description',
+      title: 'Description',
+      sortable: true,
+      type: 'text'
+    },
+    {
+      key: 'createdBy',
+      title: 'Created By',
+      width: '140px',
+      sortable: true,
+      type: 'text'
+    }
   ];
 
-// Your data
-  tableData = [
-    { id: 1, name: 'John Doe', email: 'john@example.com', role: 'Admin' },
-    { id: 2, name: 'Jane Smith', email: 'jane@example.com', role: 'User' }
-    // ... more data
-  ];
+  // Computed property for table data from API
+  get tableData() {
+    return this.orders();
+  }
 
   panelOpenState = false;
 
@@ -207,6 +246,22 @@ export class FreeFormOrdersComponent implements OnInit {
       currency: 'USD',
       minimumFractionDigits: 0
     }).format(amount);
+  }
+
+  formatDate(dateString: string): string {
+    if (!dateString) return '-';
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('en-US', {
+      year: 'numeric',
+      month: 'short',
+      day: '2-digit'
+    }).format(date);
+  }
+
+  getStatusBadge(status: string): string {
+    const statusClass = this.getStatusClass(status);
+    const statusText = this.getStatusText(status);
+    return `<span class="badge ${statusClass}">${statusText}</span>`;
   }
 
   clearFilters(): void {

@@ -458,7 +458,12 @@
         [bordered]="false"
         [small]="false"
         [responsive]="true"
-        noDataMessage="No records found">
+        [loading]="isLoading()"
+        [totalCount]="totalCount()"
+        [pageSizeOptions]="[5, 10, 25, 50]"
+        [showFirstLastButtons]="true"
+        (pageChange)="onPageChange($event)"
+        noDataMessage="No FFO documents found. Try adjusting your filters.">
       </app-data-table>
 
     </mat-card-content>

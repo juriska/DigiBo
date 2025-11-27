@@ -1,29 +1,9 @@
-export interface Element {
-  id: number;
-  imagePath: string;
-  product_name: string;
-  categories: string[];
-  date: string;
-  status: boolean;
-  base_price: number;
-  dealPrice: number;
-  description: string;
-  media?: any;
-  discountPercent?: number;
-  gender?: string;
-  rating?: number;
-}
+import { Product, ProductCard, ProductGender } from '../../../shared/models/types';
 
-interface productcards {
-  id: number;
-  imgSrc: string;
-  title: string;
-  price: string;
-  rprice: string;
-  date: string;
-}
+// Legacy alias for backward compatibility
+export type Element = Product;
 
-export const PRODUCT_DATA: Element[] = [
+export const PRODUCT_DATA: Product[] = [
   {
     id: 1,
     imagePath: 'assets/images/products/s11.jpg',
@@ -35,7 +15,7 @@ export const PRODUCT_DATA: Element[] = [
     dealPrice: 345,
     discountPercent: 18,
     rating: 4.5,
-    gender: 'women',
+    gender: 'women' as ProductGender,
     description:
       'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed ex arcu, tincidunt bibendum felis',
   },
@@ -206,7 +186,7 @@ export const PRODUCT_DATA: Element[] = [
   },
 ];
 
-export const productcards: productcards[] = [
+export const productcards: ProductCard[] = [
   {
     id: 1,
     imgSrc: 'assets/images/products/s4.jpg',

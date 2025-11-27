@@ -30,7 +30,7 @@ export class DetailComponent {
   topLabel = signal<string>('Inbox');
   type = signal<string>('inbox');
 
-  selectedLabel: string;
+  selectedLabel!: string;
 
   constructor(
     public ms: mailGlobalVariable,

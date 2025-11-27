@@ -75,7 +75,7 @@ export class AppAutocompleteComponent implements OnInit {
   // first option
   firstControl = new FormControl('');
   firstoption: string[] = ['One', 'Two', 'Three'];
-  filteredOptions: Observable<string[]>;
+  filteredOptions!: Observable<string[]>;
 
   // option group
   stateForm = this._formBuilder.group({
@@ -179,12 +179,12 @@ export class AppAutocompleteComponent implements OnInit {
     },
   ];
 
-  stateGroupOptions: Observable<StateGroup[]>;
+  stateGroupOptions!: Observable<StateGroup[]>;
 
   // filter option
   filterControl = new FormControl('');
   searchoption: string[] = ['One', 'Two', 'Three'];
-  searchfilteredOptions: Observable<string[]>;
+  searchfilteredOptions!: Observable<string[]>;
 
   // state
   stateCtrl = new FormControl('');

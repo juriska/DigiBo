@@ -29,7 +29,7 @@ import { AppDeleteDialogComponent } from '../kanban/delete-dialog/delete-dialog.
 export class AppTodoComponent implements OnInit {
   sidePanelOpened = signal<boolean>(true);
   public showSidebar = signal<boolean>(false);
-  inputFg: UntypedFormGroup;
+  inputFg!: UntypedFormGroup;
   selectedCategory = signal<string>('all');
   todos = signal<ToDo[]>([]);
   searchText = signal<string | null>(null);

@@ -140,7 +140,7 @@ export class AppDatepickerComponent {
 
 
   // inline
-  selected: Date | null;
+  selected: Date | null = null;
 
   //   start date
   startDate = new Date(1990, 0, 1);

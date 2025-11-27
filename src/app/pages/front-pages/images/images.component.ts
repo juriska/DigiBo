@@ -13,12 +13,12 @@ import { team } from '../front-end-datatype';
 })
 export class ImagesComponent {
   
-  @Input() hideToolbar : boolean ;
+  @Input() hideToolbar: boolean = false;
 
   private mediaMatcher = inject(MediaMatcher);
   private destroyRef = inject(DestroyRef);
-        
-  screenQuery: MediaQueryList;
+
+  screenQuery!: MediaQueryList;
   mobileQuery: MediaQueryList;
   tabletQuery: MediaQueryList;
   showTwoCards = false;

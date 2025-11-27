@@ -41,7 +41,7 @@ import { CommonModule } from '@angular/common';
 export class AppNavItemComponent implements OnChanges {
   @Output() toggleMobileLink: any = new EventEmitter<void>();
   @Output() notify: EventEmitter<boolean> = new EventEmitter<boolean>();
-  @Input() selectedIcon: string;
+  @Input() selectedIcon!: string;
   expanded: any = false;
   disabled: any = false;
   twoLines: any = false;

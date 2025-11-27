@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 export class AppFormEditorComponent {
 
   html = '';
-  editor: Editor;
+  editor!: Editor;
   ngOnInit(): void {
     this.editor = new Editor();
   }

@@ -42,7 +42,7 @@ import { HighlightLineNumbers } from 'ngx-highlightjs/line-numbers';
 })
 export class AppExpansionComponent {
   // 2 expand all
-  @ViewChild(MatAccordion) accordion: MatAccordion;
+  @ViewChild(MatAccordion) accordion!: MatAccordion;
   constructor() {}
 
   // 1 basic

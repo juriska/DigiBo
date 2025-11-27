@@ -397,12 +397,12 @@ export class AppCardsComponent {
   ];
 
   // card 11
-  id: number;
-  color: string;
-  title: string;
-  subtitle: string;
-  icon: string;
-  time: string;
+  id: number = 0;
+  color: string = '';
+  title: string = '';
+  subtitle: string = '';
+  icon: string = '';
+  time: string = '';
 
   activities: activities[] = [
     {

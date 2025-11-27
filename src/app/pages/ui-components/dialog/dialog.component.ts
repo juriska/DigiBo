@@ -178,7 +178,7 @@ export class AppDialogComponent {
   codeForOverviewTs = DIALOG_OVERVIEW_TS_SNIPPET;
 
   // 4
-  @ViewChild('menuTrigger') menuTrigger: MatMenuTrigger;
+  @ViewChild('menuTrigger') menuTrigger!: MatMenuTrigger;
 
   constructor(public dialog: MatDialog) {}
 

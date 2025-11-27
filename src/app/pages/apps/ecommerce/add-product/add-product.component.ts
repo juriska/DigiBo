@@ -44,7 +44,7 @@ export class AddProductComponent implements OnInit {
   private fb = inject(FormBuilder);
 
   html = '';
-  editor: Editor;
+  editor!: Editor;
   htmlContent1 = '';
   toolbar: Toolbar = [
     ['bold', 'italic'],

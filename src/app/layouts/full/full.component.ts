@@ -68,7 +68,7 @@ export class FullComponent implements OnInit {
   navItems = navItems;
 
   @ViewChild('leftsidenav')
-  public sidenav: MatSidenav;
+  public sidenav!: MatSidenav;
   resView = false;
   selectedIcon = 1;
 

@@ -32,6 +32,6 @@ export class AppRadioComponent {
   codeForngModelRadioTs = NG_NODEL_RADIO_TS_SNIPPET;
 
   //   ngModel
-  favoriteSeason: string;
+  favoriteSeason: string = "";
   seasons: string[] = ['Winter', 'Spring', 'Summer', 'Autumn'];
 }

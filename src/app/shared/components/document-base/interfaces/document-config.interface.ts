@@ -1,23 +1,25 @@
-import {TableColumn} from "../../data-table/data-table.component";
-import {DocumentAction} from "../../document-actions/document-actions.component";
+import { Type } from '@angular/core';
+import { TableColumn } from '../../data-table/data-table.component';
+import { DocumentAction } from '../../document-actions/document-actions.component';
+import { SelectOption, SortDirection } from '../../../models/types';
 
 export interface DocumentFilterConfig {
   type: 'date' | 'text' | 'select' | 'number' | 'custom';
   key: string;
   label: string;
   placeholder?: string;
-  options?: Array<{ value: any; label: string }>;
-  component?: any; // For custom filter components
-  initialValue?: any;
+  options?: SelectOption[];
+  component?: Type<unknown>; // Angular component type
+  initialValue?: unknown;
 }
 
-export interface DocumentTableConfig<T = any> {
+export interface DocumentTableConfig<T = Record<string, unknown>> {
   columns: TableColumn[];
   pageSize?: number;
   pageSizeOptions?: number[];
   showFirstLastButtons?: boolean;
   sortActive?: string;
-  sortDirection?: 'asc' | 'desc';
+  sortDirection?: SortDirection;
 }
 
 export interface DocumentToolbarConfig {
@@ -26,12 +28,21 @@ export interface DocumentToolbarConfig {
   showFilterToggle?: boolean;
 }
 
-export interface DocumentModuleConfig<T = any> {
+export interface BaseApiService {
+  // Define common API service methods
+  get?(id: string): unknown;
+  getAll?(params?: unknown): unknown;
+  create?(data: unknown): unknown;
+  update?(id: string, data: unknown): unknown;
+  delete?(id: string): unknown;
+}
+
+export interface DocumentModuleConfig<T = Record<string, unknown>> {
   // Module identification
   moduleName: string;
 
   // API configuration
-  apiService: any; // Should be typed with a base API service interface
+  apiService: BaseApiService;
 
   // UI Configuration
   filters: DocumentFilterConfig[];

@@ -22,8 +22,8 @@ export class HomePageComponent {
 
   private router = inject(Router);
   hideCloserBtn: boolean = true;
-  showBackToTop: boolean;
-  isTopbarFixed: boolean;
+  showBackToTop: boolean = false;
+  isTopbarFixed: boolean = false;
   hideCloser() {
     this.hideCloserBtn = false;
   }
